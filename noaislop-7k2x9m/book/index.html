@@ -115,7 +115,7 @@
           </div>
         </div>
 
-        <button type="submit" class="form-submit">Continue <span>↗</span></button>
+        <button type="submit" class="form-submit">Continue</button>
       </form>
 
       <!-- No califica: se le agradece y no ve calendario. -->
@@ -206,7 +206,7 @@
       const btn = form.querySelector(".form-submit");
       const originalBtnHTML = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = 'Sending… <span>↗</span>';
+      btn.innerHTML = 'Sending…';
 
       const formData = new FormData(form);
       try{

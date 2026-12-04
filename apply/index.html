@@ -152,7 +152,7 @@
         </div>
 
         <button type="submit" class="form-submit">
-          Submit Application <span>↗</span>
+          Submit Application
         </button>
       </form>
 
@@ -305,7 +305,7 @@
       const btn = form.querySelector('.form-submit');
       const originalBtnHTML = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = 'Sending… <span>↗</span>';
+      btn.innerHTML = 'Sending…';
 
       const formData = new FormData(form);
       try {

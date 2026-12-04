@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary SEO -->
-  <title>Blitz — AI-Visuals & Post-Production Studio</title>
+  <title>Blitz — AI Commercial Production Studio</title>
   <meta name="description" content="AI commercial production for brands. Photorealistic imagery, cinematic video, and full post-production — AI work that doesn't look like AI.">
   <meta name="keywords" content="ai visuals, ai video production, post production, creative studio, campaign visuals, brand world, ad creatives, music visualizer, blitz advertising">
   <meta name="author" content="Blitz Advertising LLC">
@@ -16,16 +16,18 @@
   <meta property="og:site_name" content="Blitz">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adsbyblitz.com/">
-  <meta property="og:title" content="Blitz — AI-Visuals & Post-Production Studio">
+  <meta property="og:title" content="Blitz — AI Commercial Production Studio">
   <meta property="og:description" content="AI commercial production for brands. Cinematic visuals, campaign content, and post-production that doesn't look like AI.">
-  <meta property="og:image" content="https://adsbyblitz.com/assets/blitz-favicon.png">
-  <meta property="og:image:alt" content="Blitz — what they see matters">
+  <meta property="og:image" content="https://www.adsbyblitz.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Blitz — AI for brands that refuse to look AI">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Blitz — AI-Visuals & Post-Production Studio">
+  <meta name="twitter:title" content="Blitz — AI Commercial Production Studio">
   <meta name="twitter:description" content="AI commercial production for brands. Cinematic visuals, campaign content, and post-production that doesn't look like AI.">
-  <meta name="twitter:image" content="https://adsbyblitz.com/assets/blitz-favicon.png">
+  <meta name="twitter:image" content="https://www.adsbyblitz.com/assets/og-image.jpg">
 
   <!-- Structured data (helps search engines understand the business) -->
   <script type="application/ld+json">
@@ -33,7 +35,7 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Blitz Advertising LLC",
-    "alternateName": "Blitz",
+    "alternateName": ["Blitz", "adsbyblitz"],
     "url": "https://adsbyblitz.com",
     "logo": "https://adsbyblitz.com/assets/blitz-icon-white.png",
     "image": "https://adsbyblitz.com/assets/blitz-favicon.png",
@@ -48,7 +50,29 @@
       "https://instagram.com/adsbyblitz",
       "https://facebook.com/adsbyblitz"
     ],
-    "slogan": "what they see matters"
+    "slogan": "AI for brands that refuse to look AI"
+  }
+  </script>
+  <!-- Las preguntas del FAQ, marcadas para Google y las IAs. Tienen que decir
+       lo mismo que el FAQ visible de abajo: si cambias una alli, cambiala aqui. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is the work actually AI-generated, or is this just a label?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, we use generative AI workflows as our core production engine, paired with manual creative direction, color, and editing." } },
+      { "@type": "Question", "name": "How can AI creative help my business?",
+        "acceptedAnswer": { "@type": "Answer", "text": "You get campaign-quality visuals at roughly 20–30% of traditional cost. That means more content, faster launches, and campaigns you couldn't previously afford." } },
+      { "@type": "Question", "name": "Do I need AI experience to work with Blitz?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. You only bring the idea and brief — we handle everything from strategy and creative direction to workflow and production." } },
+      { "@type": "Question", "name": "What kind of AI work do you actually do?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Product imagery, campaign visuals, cinematic product videos, music visualizers, B-roll, Spotify Canvases, full post-production, and any custom project." } },
+      { "@type": "Question", "name": "Will my brand still look premium with AI?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. You get the same creative direction, references, and post you'd get from a traditional shoot. AI only replaces the camera. We develop the concept together, build the reference boards, and handle every step of post." } },
+      { "@type": "Question", "name": "Can AI replace a real production?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, AI is at a point now where it can replace traditional productions. There are still specific cases where real people, locations, or real-world moments make more sense. We'll tell you upfront what's possible and where AI makes the most sense for your case." } }
+    ]
   }
   </script>
 
@@ -98,23 +122,96 @@
   </nav>
 
   <!-- ─── HERO ─────────────────────────────────── -->
+  <style>
+    /* ── HERO: video a pantalla completa ──
+       Baja hasta el final de la franja de logos: --strip es su alto, medido en el script. */
+    .hero-media{position:absolute; top:0; left:0; right:0; bottom:calc(-1 * var(--strip, 0px) - 140px); z-index:0; overflow:hidden; background:#05070c; pointer-events:none; 
+      /* El video se desvanece hacia abajo en vez de acabar en un color fijo: asi
+         el fondo de la pagina (el punteado) aparece poco a poco y no queda una
+         linea recta debajo de los logos. */
+      -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 calc(100% - 220px), transparent 100%);
+      mask-image:linear-gradient(to bottom, #000 0%, #000 calc(100% - 220px), transparent 100%)}
+    .clip{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+      opacity:0; transition:opacity 1.2s ease}
+    .clip.on{opacity:1}
+    .hero-media::after{content:""; position:absolute; inset:0;
+      background:linear-gradient(to bottom, rgba(5,7,12,.55) 0%, rgba(5,7,12,.25) 40%, rgba(5,7,12,.6) 75%, rgba(5,7,12,.75) 100%),
+                 linear-gradient(to right, rgba(5,7,12,.6) 0%, rgba(5,7,12,0) 60%)}
+
+    /* Sin el hueco entre la franja y "we create ai that does not look like ai". */
+    .section--why{padding-top:40px}
+    .logo-strip{padding-bottom:0}
+
+    /* Botones del hero */
+    .h-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top:34px}
+    .h-btn{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:500; letter-spacing:.08em;
+      text-transform:uppercase; color:#fff; text-decoration:none; padding:14px 24px; border-radius:2px;
+      border:1px solid rgba(255,255,255,.28); background:rgba(5,7,12,.25); transition:all .25s}
+    .h-btn:hover{border-color:#fff}
+    .h-btn--main{background:var(--blue); border-color:transparent; box-shadow:0 0 34px rgba(74,125,240,.55), 0 0 12px rgba(74,125,240,.45)}
+    .h-btn--main:hover{border-color:transparent; box-shadow:0 0 64px rgba(74,125,240,.7), 0 0 22px rgba(74,125,240,.55)}
+
+    /* Titular centrado, botones y "Now playing" con una barra por clip (como las historias de Instagram). */
+    .hv7{display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; z-index:2; padding:40px 0 90px}
+    .hv1-k{font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:22px}
+    /* "ai commercial" mide unas 9.6 veces el tamaño de letra: se limita al ancho
+       de la pantalla menos los margenes, para que en el movil no se corte. */
+    .hv7 .hero-headline{font-size:min(140px, 9vw, calc((100vw - 64px) / 10))}
+    .hv7 .h-ctas{justify-content:center}
+    .hv7-now{position:absolute; left:0; bottom:22px; display:flex; flex-direction:column; align-items:flex-start; gap:7px; text-align:left}
+    .hv7-k{font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.6)}
+    .hv7-t{font-size:15px; color:#fff; font-weight:500}
+    .hv7-bars{display:flex; gap:5px}
+    .hv7-bars i{display:block; width:42px; height:2px; background:rgba(255,255,255,.25); position:relative; overflow:hidden}
+    .hv7-bars i.done{background:#fff}
+    .hv7-bars i.now::after{content:""; position:absolute; inset:0; background:#fff; transform-origin:left; animation:hv7fill var(--d, 5s) linear forwards}
+    @keyframes hv7fill{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+
+    @media (max-width:760px){ .hv7-now{left:0; right:0; align-items:center; text-align:center} }
+    /* Movil: los dos botones en una sola linea y mas pequeños, y la etiqueta
+       "Now playing" mas discreta, para que se vea el video. */
+    @media (max-width:760px){
+      .hv7 .h-ctas{flex-wrap:nowrap; gap:8px; margin-top:24px}
+      .hv7 .h-btn{width:auto; min-width:0; padding:10px 14px; font-size:10px; letter-spacing:.06em; white-space:nowrap; justify-content:center}
+      .hv7-now{bottom:16px; gap:5px}
+      .hv7-k{font-size:8px}
+      .hv7-t{font-size:12px}
+      .hv7-bars{gap:4px}
+      .hv7-bars i{width:28px; height:2px}
+    }
+
+    /* ── Logos de clientes ── Cada uno trae su alto calculado para que todos
+       pesen lo mismo a la vista. --lgk escala la fila entera. */
+    .logo-strip{--lgk:.84}
+    .lg-track{align-items:center; animation-duration:34s}
+    .lg{display:flex; align-items:center; justify-content:center; padding:0 38px; flex-shrink:0; height:62px}
+    .lg img{width:auto; display:block; opacity:.82; transition:opacity .25s; filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+    .lg img:hover{opacity:1}
+    .logo-strip .logo-marquee-wrap{padding:6px 0 22px; border:0}
+    .logo-strip .logo-strip-label{margin-bottom:8px}
+    @media (max-width:760px){ .logo-strip{--lgk:.58} .lg{padding:0 24px; height:48px} }
+  </style>
   <section class="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+
     <div class="hero-top">
       <span class="hero-eyebrow">AI · Production Studio</span>
       <span class="hero-eyebrow hero-eyebrow--right">Est. 2024</span>
     </div>
 
-    <div class="hero-center">
-      <div>
-        <h1 class="hero-headline">
-          <span class="hl-line">ai-visuals <span class="hl-amp">&amp;</span></span>
-          <span class="hl-line">post-production.</span>
-        </h1>
-        <p class="hero-sub-tag">AI Commercial Production for brands</p>
+    <div class="hv7">
+      <p class="hv1-k">Campaigns · Cinematic films · Product films · Visuals</p>
+      <h1 class="hero-headline"><span class="hl-line">ai commercial</span><span class="hl-line">production</span></h1>
+      <div class="h-ctas">
+        <a href="apply/" class="h-btn h-btn--main">Start a project</a>
+        <a href="#work" class="h-btn">See the work</a>
+      </div>
+      <div class="hv7-now">
+        <span class="hv7-k">Now playing</span>
+        <span class="hv7-t" id="hv7t">Beauty Editorial</span>
+        <div class="hv7-bars" id="hv7bars"></div>
       </div>
     </div>
-
-    <div class="hero-bottom"></div>
 
     <div class="hero-glow hero-glow--1"></div>
     <div class="hero-glow hero-glow--2"></div>
@@ -125,43 +222,7 @@
   <section class="logo-strip">
     <p class="logo-strip-label">trusted by 50+ brands & artists</p>
     <div class="logo-marquee-wrap">
-      <div class="logo-marquee-track">
-        <span class="logo-item">Acropolis Fitness</span><span class="logo-sep">·</span>
-        <span class="logo-item">Reinaldo Style</span><span class="logo-sep">·</span>
-        <span class="logo-item">Smart Financial Centre</span><span class="logo-sep">·</span>
-        <span class="logo-item">Pixl Fuzion</span><span class="logo-sep">·</span>
-        <span class="logo-item">Omar Courtz</span><span class="logo-sep">·</span>
-        <span class="logo-item">Blueprint Coaching</span><span class="logo-sep">·</span>
-        <span class="logo-item">ROA</span><span class="logo-sep">·</span>
-        <span class="logo-item">Berseg</span><span class="logo-sep">·</span>
-        <span class="logo-item">Viejo Culprit</span><span class="logo-sep">·</span>
-        <span class="logo-item">CLPR Media</span><span class="logo-sep">·</span>
-        <span class="logo-item">RMAND</span><span class="logo-sep">·</span>
-        <span class="logo-item">The Flight Park</span><span class="logo-sep">·</span>
-        <span class="logo-item">Cancelados TV</span><span class="logo-sep">·</span>
-        <span class="logo-item">CAPS Manufacturing</span><span class="logo-sep">·</span>
-        <span class="logo-item">Albino</span><span class="logo-sep">·</span>
-        <span class="logo-item">Sanctuz</span><span class="logo-sep">·</span>
-        <span class="logo-item">Atomic Crossfit</span><span class="logo-sep">·</span>
-        <!-- duplicate for seamless loop -->
-        <span class="logo-item">Acropolis Fitness</span><span class="logo-sep">·</span>
-        <span class="logo-item">Reinaldo Style</span><span class="logo-sep">·</span>
-        <span class="logo-item">Smart Financial Centre</span><span class="logo-sep">·</span>
-        <span class="logo-item">Pixl Fuzion</span><span class="logo-sep">·</span>
-        <span class="logo-item">Omar Courtz</span><span class="logo-sep">·</span>
-        <span class="logo-item">Blueprint Coaching</span><span class="logo-sep">·</span>
-        <span class="logo-item">ROA</span><span class="logo-sep">·</span>
-        <span class="logo-item">Berseg</span><span class="logo-sep">·</span>
-        <span class="logo-item">Viejo Culprit</span><span class="logo-sep">·</span>
-        <span class="logo-item">CLPR Media</span><span class="logo-sep">·</span>
-        <span class="logo-item">RMAND</span><span class="logo-sep">·</span>
-        <span class="logo-item">The Flight Park</span><span class="logo-sep">·</span>
-        <span class="logo-item">Cancelados TV</span><span class="logo-sep">·</span>
-        <span class="logo-item">CAPS Manufacturing</span><span class="logo-sep">·</span>
-        <span class="logo-item">Albino</span><span class="logo-sep">·</span>
-        <span class="logo-item">Sanctuz</span><span class="logo-sep">·</span>
-        <span class="logo-item">Atomic Crossfit</span><span class="logo-sep">·</span>
-      </div>
+      <div class="logo-marquee-track lg-track"><span class="lg"><img src="assets/logos/omar-courtz.png" alt="Omar Courtz" style="height:calc(41.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/acropolis-fitness.png" alt="Acropolis Fitness" style="height:calc(68.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/pixl-fuzion.png" alt="Pixl Fuzion" style="height:calc(41.3px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/smart-financial-centre.png" alt="Smart Financial Centre" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/the-flight-park.png" alt="The Flight Park" style="height:calc(37.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/sanctuz.png" alt="Sanctuz" style="height:calc(49.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/move2solar.png" alt="Move 2 Solar" style="height:calc(38.7px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/olimpo.png" alt="Olimpo" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/blueprint.png" alt="Blueprint Coaching" style="height:calc(27.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/atomic-crossfit.png" alt="Atomic CrossFit" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/reinaldo-torres.png" alt="Reinaldo Torres" style="height:calc(39.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/berseg.png" alt="Berseg" style="height:calc(58.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/caps-manufacturing.png" alt="CAPS Manufacturing" style="height:calc(46.7px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/selectos.png" alt="Selectos" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/clpr-media.png" alt="CLPR Media" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/omar-courtz.png" alt="Omar Courtz" style="height:calc(41.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/acropolis-fitness.png" alt="Acropolis Fitness" style="height:calc(68.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/pixl-fuzion.png" alt="Pixl Fuzion" style="height:calc(41.3px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/smart-financial-centre.png" alt="Smart Financial Centre" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/the-flight-park.png" alt="The Flight Park" style="height:calc(37.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/sanctuz.png" alt="Sanctuz" style="height:calc(49.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/move2solar.png" alt="Move 2 Solar" style="height:calc(38.7px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/olimpo.png" alt="Olimpo" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/blueprint.png" alt="Blueprint Coaching" style="height:calc(27.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/atomic-crossfit.png" alt="Atomic CrossFit" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/reinaldo-torres.png" alt="Reinaldo Torres" style="height:calc(39.2px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/berseg.png" alt="Berseg" style="height:calc(58.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/caps-manufacturing.png" alt="CAPS Manufacturing" style="height:calc(46.7px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/selectos.png" alt="Selectos" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span><span class="lg"><img src="assets/logos/clpr-media.png" alt="CLPR Media" style="height:calc(62.0px * var(--lgk))" loading="lazy"></span></div>
     </div>
   </section>
 
@@ -213,7 +274,7 @@
         </div>
         <div class="service-row-right">
           <p class="service-desc">Photorealistic product imagery, campaign visuals, and brand-consistent content libraries.</p>
-          <a href="apply/" class="service-link">Start AI Image Project ↗</a>
+          <a href="apply/" class="service-link">Start AI Image Project</a>
         </div>
       </div>
 
@@ -228,7 +289,7 @@
         </div>
         <div class="service-row-right">
           <p class="service-desc">Cinematic production clips, full campaign visuals, visualizers, loops, b-roll packs, and more.</p>
-          <a href="apply/" class="service-link">Start AI Video Project ↗</a>
+          <a href="apply/" class="service-link">Start AI Video Project</a>
         </div>
       </div>
 
@@ -243,7 +304,7 @@
         </div>
         <div class="service-row-right">
           <p class="service-desc">Color grading, editing, format conversion, and VFX available as standalone services or included in campaign packages and retainers.</p>
-          <a href="apply/" class="service-link">Start Post-Production Project ↗</a>
+          <a href="apply/" class="service-link">Start Post-Production Project</a>
         </div>
       </div>
 
@@ -304,82 +365,82 @@
       <!-- ROW 1 — landscape 16:9 (desktop: 2 per row) -->
       <div class="work-row work-row--wide">
         <div class="work-cell" style="order:0">
-          <img src="assets/work/work_03.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_03.jpg" alt="AI beauty editorial: freckled model holding an apple-shaped primer bottle" loading="lazy">
         </div>
         <div class="work-cell" style="order:3">
-          <img src="assets/work/work_12.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_12.jpg" alt="AI fragrance ad: two cologne bottles on dark velvet" loading="lazy">
         </div>
       </div>
       <!-- ROW 2 — portrait 4:5 (desktop: 5 per row) -->
       <div class="work-row work-row--tall">
         <div class="work-cell" style="order:1">
-          <img src="assets/work/work_01.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_01.jpg" alt="AI eyewear campaign: wet-look model in wraparound sport sunglasses" loading="lazy">
         </div>
         <div class="work-cell" style="order:2">
-          <img src="assets/work/work_02.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_02.jpg" alt="AI cinematic visual: astronaut walking a surreal silver mountain road" loading="lazy">
         </div>
         <div class="work-cell" style="order:4">
-          <img src="assets/work/work_04.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_04.jpg" alt="AI sneaker commercial: silver trail shoe floating over snowy terrain" loading="lazy">
         </div>
         <div class="work-cell" style="order:5">
-          <img src="assets/work/work_11.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_11.jpg" alt="AI fashion campaign: model in red swimwear on a clay tennis court" loading="lazy">
         </div>
         <div class="work-cell" style="order:7">
-          <img src="assets/work/work_06.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_06.jpg" alt="AI fashion editorial: blonde model with blush and blue smoke" loading="lazy">
         </div>
       </div>
       <!-- ROW 3 — landscape 16:9 -->
       <div class="work-row work-row--wide">
         <div class="work-cell" style="order:6">
-          <img src="assets/work/work_13.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_13.jpg" alt="AI billboard ad: athlete in a cooling vest above a city street" loading="lazy">
         </div>
         <div class="work-cell" style="order:9">
-          <img src="assets/work/work_14.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_14.jpg" alt="AI product shot: grey running shoe suspended by thin cables" loading="lazy">
         </div>
       </div>
       <!-- ROW 4 — portrait 4:5 -->
       <div class="work-row work-row--tall">
         <div class="work-cell" style="order:8">
-          <img src="assets/work/work_21.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_21.jpg" alt="AI cinematic still: man adjusting gold-lens sunglasses" loading="lazy">
         </div>
         <div class="work-cell" style="order:10">
-          <img src="assets/work/work_08.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_08.jpg" alt="AI luxury product visual: clear handbag filled with tennis balls" loading="lazy">
         </div>
         <div class="work-cell" style="order:11">
-          <img src="assets/work/work_15.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_15.jpg" alt="AI skincare product shot: facial cleanser bottle in soft cream clouds" loading="lazy">
         </div>
         <div class="work-cell" style="order:13">
-          <img src="assets/work/work_10.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_10.jpg" alt="AI sports campaign: model in sunglasses holding a tennis ball on a clay court" loading="lazy">
         </div>
         <div class="work-cell" style="order:14">
-          <img src="assets/work/work_05.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_05.jpg" alt="AI beauty product shot: red apple perfume bottle with a snake" loading="lazy">
         </div>
       </div>
 
       <div class="work-row work-row--wide">
         <div class="work-cell" style="order:12">
-          <img src="assets/work/work_16.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_16.jpg" alt="AI sports commercial: football boots in a stadium tunnel at sunset" loading="lazy">
         </div>
         <div class="work-cell" style="order:15">
-          <img src="assets/work/work_17.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_17.jpg" alt="AI beverage commercial: whisky pouring over ice at a bar" loading="lazy">
         </div>
       </div>
 
       <div class="work-row work-row--tall">
         <div class="work-cell" style="order:16">
-          <img src="assets/work/work_18.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_18.jpg" alt="AI 3D product visual: phone case shown as liquid chrome" loading="lazy">
         </div>
         <div class="work-cell" style="order:17">
-          <img src="assets/work/work_19.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_19.jpg" alt="AI brand portrait: man in orange-lens goggles against an orange glow" loading="lazy">
         </div>
         <div class="work-cell" style="order:18">
-          <img src="assets/work/work_20.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_20.jpg" alt="AI motion graphic: glowing brand logo in a dark abstract frame" loading="lazy">
         </div>
         <div class="work-cell" style="order:19">
-          <img src="assets/work/work_07.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_07.jpg" alt="AI product photo: white sneaker on cracked snow, top-down view" loading="lazy">
         </div>
         <div class="work-cell" style="order:20">
-          <img src="assets/work/work_22.jpg" alt="Blitz work" loading="lazy">
+          <img src="assets/work/work_22.jpg" alt="AI eyewear poster: sport sunglasses with light rays, Engineered Beyond" loading="lazy">
         </div>
       </div>
     </div>
@@ -504,7 +565,7 @@
     <div class="cta-inner">
       <h2 class="cta-headline">dominate today.</h2>
       <p class="cta-body">Tell us everything about your project and we'll secure you the exact price on the spot.</p>
-      <a href="apply/" class="cta-btn">Start a project <span>↗</span></a>
+      <a href="apply/" class="cta-btn">Start a project</a>
     </div>
     <div class="cta-glow"></div>
   </section>
@@ -536,5 +597,82 @@
   </footer>
 
   <script src="script.js?v=53"></script>
+  <script>
+    (function(){
+      /* ── LOS CLIPS DEL HERO ──
+         En orden. Una imagen lleva "dur" (segundos en pantalla); un video dura lo
+         que dure el clip. "t" es lo que sale en "Now playing". "pm" (opcional) dice
+         que parte del cuadro se ve en el movil, donde la pantalla es alta y se recorta.
+         En el movil se cargan las versiones -m (mas ligeras). Solo se descarga el
+         clip que toca y el siguiente, nunca todos a la vez. */
+      var CLIPS = [
+        { img:"assets/hero/beauty-editorial.jpg", dur:4, t:"Beauty Editorial", pm:"24% 50%" },
+        { v:"airpods-pro",        t:"Tech Commercial" },
+        { v:"salomon-xt-6",       t:"Product Film" },
+        { v:"sneaker-commercial", t:"Sneaker Commercial" },
+        { v:"ai-slop",            t:"Cinematic Film" },
+        { v:"pf-bullet",          t:"Brand Visual" }
+      ];
+      var movil = window.matchMedia("(max-width: 760px)").matches;
+      var caja = document.querySelector(".hero-media");
+      var titulo = document.getElementById("hv7t"), barras = document.getElementById("hv7bars");
+      var els = CLIPS.map(function(c){
+        var e;
+        if(c.img){ e = document.createElement("img"); e.src = c.img; e.alt = ""; }
+        else {
+          e = document.createElement("video");
+          e.muted = true; e.playsInline = true; e.setAttribute("playsinline", ""); e.setAttribute("muted", "");
+          e.preload = "none";
+          e.poster = "assets/hero/" + c.v + ".jpg";
+          e.src = "assets/hero/" + c.v + (movil ? "-m" : "") + ".mp4";
+        }
+        e.className = "clip";
+        if(movil && c.pm) e.style.objectPosition = c.pm;   // en el movil, que se vea lo importante
+        caja.appendChild(e);
+        barras.appendChild(document.createElement("i"));
+        return e;
+      });
+      var i = -1, reloj = null;
+      function marcar(k, seg){
+        if(titulo) titulo.textContent = CLIPS[k].t;
+        [].forEach.call(barras.children, function(b, j){ b.className = j < k ? "done" : ""; });
+        var b = barras.children[k];
+        b.style.setProperty("--d", seg + "s"); void b.offsetWidth; b.className = "now";
+      }
+      function siguiente(){
+        clearTimeout(reloj);
+        var prev = els[i];
+        i = (i + 1) % els.length;
+        var e = els[i], c = CLIPS[i];
+        /* precarga el que viene despues */
+        var n = els[(i + 1) % els.length]; if(n.tagName === "VIDEO") n.preload = "auto";
+        if(prev){ prev.classList.remove("on"); if(prev.tagName === "VIDEO") setTimeout(function(){ prev.pause(); }, 1200); }
+        e.classList.add("on");
+        if(c.img){ marcar(i, c.dur); reloj = setTimeout(siguiente, c.dur * 1000); return; }
+        e.preload = "auto"; e.currentTime = 0;
+        var arrancar = function(){
+          marcar(i, e.duration || 6);
+          var pr = e.play();
+          /* Si el movil no deja reproducir (modo ahorro), se queda la portada 5 s y sigue. */
+          if(pr && pr.catch) pr.catch(function(){ reloj = setTimeout(siguiente, 5000); });
+        };
+        if(e.readyState >= 1) arrancar(); else e.addEventListener("loadedmetadata", arrancar, { once:true });
+        e.onended = siguiente;
+        /* red lenta: si en 12 s no ha terminado, pasa al siguiente igual */
+        reloj = setTimeout(siguiente, 12000);
+      }
+      siguiente();
+      /* el video baja hasta debajo de los logos */
+      var medir = function(){
+        var s = document.querySelector(".logo-strip");
+        if(s) document.querySelector(".hero").style.setProperty("--strip", s.offsetHeight + "px");
+      };
+      window.addEventListener("load", medir); window.addEventListener("resize", medir); medir();
+      /* Botones magneticos, igual que el resto de la web */
+      window.addEventListener("load", function(){
+        if(typeof magnetic === "function") document.querySelectorAll(".h-btn").forEach(function(b){ magnetic(b, 0.34); });
+      });
+    })();
+  </script>
 </body>
 </html>
