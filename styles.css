@@ -564,7 +564,9 @@ body::before {
   border-bottom: 1px solid var(--border);
   transition: background .25s;
 }
-.service-row:first-child { border-top: 1px solid var(--border); }
+/* Una sola linea entre cosas: arriba ya esta la linea bajo "002 Services",
+   y abajo la linea que cierra la seccion. Entre filas, el borde de cada fila. */
+.service-row:last-child { border-bottom: 0; }
 .service-row:hover .service-name { color: var(--blue-bright); }
 
 .service-index {
@@ -617,7 +619,7 @@ body::before {
   box-shadow: 0 0 38px rgba(74,125,240,0.65), 0 0 14px rgba(74,125,240,0.5);
 }
 
-.rule--inner { height: 1px; background: var(--border); margin: 0; }
+.rule--inner { display: none; }
 
 /* ─── 003 BENEFITS ───────────────────────────── */
 .section--benefits {
