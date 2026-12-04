@@ -135,8 +135,15 @@
       opacity:0; transition:opacity 1.2s ease}
     .clip.on{opacity:1}
     .hero-media::after{content:""; position:absolute; inset:0;
-      background:linear-gradient(to bottom, rgba(5,7,12,.55) 0%, rgba(5,7,12,.25) 40%, rgba(5,7,12,.6) 75%, rgba(5,7,12,.75) 100%),
-                 linear-gradient(to right, rgba(5,7,12,.6) 0%, rgba(5,7,12,0) 60%)}
+      background:linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,.2) 40%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.7) 100%),
+                 linear-gradient(to right, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 60%)}
+    /* Las lineas de TV le quitan contraste al video: un poco mas de color y
+       contraste lo compensa. Los videos ya vienen etalonados. */
+    .clip{filter:saturate(1.18) contrast(1.05)}
+    /* Lineas de TV sin tinte azul: el brillo que sigue al raton y la franja
+       que baja son blancos y suaves. */
+    .hero .hero-scanlines::before{background:radial-gradient(240px circle at var(--crt-x, 50%) var(--crt-y, 35%), rgba(255,255,255,.07) 0%, rgba(255,255,255,.025) 38%, transparent 68%)}
+    .hero .hero-scanlines::after{background:linear-gradient(to bottom, transparent 0%, rgba(255,255,255,.05) 50%, transparent 100%)}
 
     /* Sin el hueco entre la franja y "we create ai that does not look like ai". */
     .section--why{padding-top:40px}
@@ -215,8 +222,6 @@
       </div>
     </div>
 
-    <div class="hero-glow hero-glow--1"></div>
-    <div class="hero-glow hero-glow--2"></div>
     <div class="hero-scanlines" aria-hidden="true"></div>
   </section>
 
