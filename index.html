@@ -77,7 +77,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="assets/blitz-favicon.png">
-  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="styles.css?v=66">
   <script src="assets/gsap.min.js"></script>
   <script src="assets/ScrollTrigger.min.js"></script>
   <script src="assets/lenis.min.js"></script>
@@ -103,7 +103,7 @@
   <!-- Whop Pixel -->
   <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_LjYJNK8Vo7Cqlr");whop.track("page");</script>
 </head>
-<body>
+<body class="site">
 
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -152,19 +152,28 @@
     /* Botones del hero */
     .h-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top:34px}
     .h-btn{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:500; letter-spacing:.08em;
-      text-transform:uppercase; color:#fff; text-decoration:none; padding:14px 24px; border-radius:2px;
-      border:1px solid rgba(255,255,255,.28); background:rgba(5,7,12,.25); transition:all .25s}
-    .h-btn:hover{border-color:#fff}
-    .h-btn--main{background:var(--blue); border-color:transparent; box-shadow:0 0 34px rgba(74,125,240,.55), 0 0 12px rgba(74,125,240,.45)}
-    .h-btn--main:hover{border-color:transparent; box-shadow:0 0 64px rgba(74,125,240,.7), 0 0 22px rgba(74,125,240,.55)}
+      text-transform:uppercase; color:#fff; text-decoration:none; padding:14px 24px; border-radius:14px;
+      transition:all .25s;
+      /* Cristal liquido: vidrio esmerilado sobre el video, borde brillante arriba y abajo */
+      border:1px solid rgba(255,255,255,.22);
+      background:linear-gradient(160deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 50%, rgba(255,255,255,.09) 100%);
+      -webkit-backdrop-filter:blur(16px) saturate(170%); backdrop-filter:blur(16px) saturate(170%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.14), 0 8px 24px rgba(0,0,0,.3)}
+    .h-btn:hover{border-color:rgba(255,255,255,.38);
+      background:linear-gradient(160deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.08) 50%, rgba(255,255,255,.12) 100%)}
+    .h-btn--main{background:var(--blue); -webkit-backdrop-filter:none; backdrop-filter:none; border-color:transparent; box-shadow:0 0 34px rgba(74,125,240,.55), 0 0 12px rgba(74,125,240,.45)}
+    .h-btn--main:hover{border-color:transparent; background:var(--blue); box-shadow:0 0 18px rgba(74,125,240,1), 0 0 50px rgba(74,125,240,.85), 0 0 110px rgba(74,125,240,.55)}
 
     /* Titular centrado, botones y "Now playing" con una barra por clip (como las historias de Instagram). */
-    .hv7{display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; z-index:2; padding:40px 0 90px}
+    .hv7{display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; padding:40px 0 90px}
     .hv1-k{font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:22px}
     /* "ai commercial" mide unas 9.6 veces el tamaño de letra: se limita al ancho
        de la pantalla menos los margenes, para que en el movil no se corte. */
     .hv7 .hero-headline{font-size:min(140px, 9vw, calc((100vw - 64px) / 10))}
     .hv7 .h-ctas{justify-content:center}
+    /* Los botones van por encima de las lineas de TV (que estan en z-index 3);
+       el titular sigue debajo, con el efecto. */
+    .hv7 .h-ctas{position:relative; z-index:4}
     .hv7-now{position:absolute; left:0; bottom:22px; display:flex; flex-direction:column; align-items:flex-start; gap:7px; text-align:left}
     .hv7-k{font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.6)}
     .hv7-t{font-size:15px; color:#fff; font-weight:500}
@@ -199,6 +208,22 @@
     .logo-strip .logo-marquee-wrap{padding:6px 0 22px; border:0; background:transparent}
     .logo-strip .logo-strip-label{margin-bottom:8px}
     @media (max-width:760px){ .logo-strip{--lgk:.58} .lg{padding:0 24px; height:48px} }
+    /* ── 001 y 003: tarjetas de cristal liquido ──
+       Cada caja es su propia tarjeta, muy redondeada, con vidrio esmerilado,
+       borde brillante arriba y abajo y una sombra suave. */
+    .stats-row, .benefits-grid{border:0; gap:14px; background:transparent}
+    .stat-item, .benefit-card{border-radius:26px;
+      background:linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.035) 45%, rgba(255,255,255,.06) 100%);
+      -webkit-backdrop-filter:blur(18px) saturate(170%); backdrop-filter:blur(18px) saturate(170%);
+      border:1px solid rgba(255,255,255,.13);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.12),
+                 inset 0 0 22px rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.35)}
+    /* Numeros en una sola linea y contenido centrado en la tarjeta, sin hueco abajo */
+    .stat-item{justify-content:center; padding:30px 18px; gap:10px}
+    .stat-num{white-space:nowrap; font-size:clamp(24px, 2.7vw, 42px)}
+    .stat-num--big{font-size:clamp(34px, 3.8vw, 58px)}
+    @media (max-width:600px){ .stat-item{padding:24px 12px} .stat-num{font-size:clamp(22px, 6.4vw, 30px)} }
+    .stat-item:hover, .benefit-card:hover{background:linear-gradient(160deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.08) 100%)}
   </style>
   <section class="hero">
     <div class="hero-media" aria-hidden="true"></div>
