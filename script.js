@@ -50,6 +50,17 @@ document.querySelectorAll('.work-cell:not(.work-cell--empty)').forEach(el => {
   el.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-ring--work'));
 });
 
+/* ─── NAV: DISTORSION DEL CRISTAL (solo Chrome/Edge) ── */
+if (window.chrome && !/Firefox/.test(navigator.userAgent)) {
+  document.body.insertAdjacentHTML('beforeend',
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-distort" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="2" seed="11" result="n"/>' +
+    '<feGaussianBlur in="n" stdDeviation="2" result="nb"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="nb" scale="45" xChannelSelector="R" yChannelSelector="G"/>' +
+    '</filter></svg>');
+  document.documentElement.classList.add('lg-distort');
+}
+
 /* ─── NAV SCROLL STATE ──────────────────────── */
 const nav = document.getElementById('nav');
 if (nav) {
