@@ -1799,3 +1799,8 @@ html.lg-distort .nav.scrolled {
     padding: 0 18px;
   }
 }
+
+/* ─── LOGO 2026 ─────────────────────────────── */
+/* El logo nuevo (rayo + blitz) es un solo SVG; solo se fija la altura. */
+.nav-lockup { height: 30px; width: auto; display: block; }
+@media (max-width: 600px) { .nav-lockup { height: 22px; } }
